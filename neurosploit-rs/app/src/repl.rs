@@ -765,7 +765,7 @@ pub async fn repl(base: &Path, auth: SessionAuth) -> anyhow::Result<()> {
                     if ts.len() > 1 { println!("  targets ({}): {}", ts.len(), seeds.join(", ")); println!("  \x1b[2m/run tests them sequentially, one report each\x1b[0m"); }
                     else { println!("  target: {}", seeds.first().cloned().unwrap_or_default()); }
                     if s.scope_pinned {
-                        println!("  \x1b[2mscope: using the imported scope ({}) — target must fall inside it\x1b[0m", s.policy.summary());
+                        println!("  \x1b[2mscope: using the imported scope — target must fall inside it\x1b[0m");
                     } else if let Some(d) = &wildcard_domain {
                         println!("  \x1b[2mscope: *.{d} — apex + all subdomains authorized; recon will enumerate subdomains\x1b[0m");
                         // Nudge recon toward active subdomain discovery for a domain-wide engagement.
